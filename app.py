@@ -3,7 +3,7 @@ from flask import Flask, render_template, url_for
 
 app = Flask(__name__)
 
-# Channel + playlist IDs
+# Channel + playlist ID s
 CHANNEL_URL = "https://www.youtube.com/shubhamgourtech"
 PLAYLISTS = {
     "jenkins": {
