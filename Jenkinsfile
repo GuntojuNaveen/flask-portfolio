@@ -39,7 +39,23 @@ pipeline {
 
         stage('Deploy to Stage') {
             steps {
-                sh 'docker run -d -p 5000:5000 $IMAGE_NAME:$BUILD_NUMBER'
+                sh '''
+            echo "Starting Docker deployment"
+
+            docker rm -f flask-portfolio 2>/dev/null || true
+
+            docker run -d \
+                --name flask-portfolio \
+                -p 5000:5000 \
+                nav8978/flask-portfolio:4 \
+                > /dev/null 2>&1 < /dev/null
+
+            echo "Container started successfully"
+
+            docker ps --filter "name=flask-portfolio"
+
+            echo "Deployment completed"
+        '''
             }
         }
     }
