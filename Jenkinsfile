@@ -14,8 +14,11 @@ pipeline {
 
         stage('Run Lint Test') {
             steps {
-                sh 'pip3 install --break-system-packages flake8'
-                sh 'flake8 . || true'
+                sh '''
+                python3 -m venv .venv
+            .venv/bin/python -m pip install flake8
+            .venv/bin/flake8 . --exclude=.venv
+            '''
                   }
             }
 
